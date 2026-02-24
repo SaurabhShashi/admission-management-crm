@@ -1,0 +1,20 @@
+services:
+  - type: web
+    name: admission-api
+    runtime: node
+    rootDir: backend
+    buildCommand: npm install
+    startCommand: node server.js
+    envVars:
+      - key: NODE_ENV
+        value: production
+      - key: PORT
+        value: 3000
+      - key: DATA_DIR
+        value: /data
+      - key: ALLOWED_ORIGIN
+        sync: false
+    disk:
+      name: admission-db
+      mountPath: /data
+      sizeGB: 1

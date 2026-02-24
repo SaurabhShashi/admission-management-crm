@@ -18,7 +18,8 @@ const { errorHandler } = require('./src/middleware/errorHandler');
 const app = express();
 const PORT = process.env.PORT || 3000;
 
-app.use(cors({ origin: 'http://localhost:4200' }));
+const ALLOWED_ORIGIN = process.env.ALLOWED_ORIGIN || 'http://localhost:4200';
+app.use(cors({ origin: ALLOWED_ORIGIN }));
 app.use(express.json());
 
 // ─── Routes ───────────────────────────────────────────────
